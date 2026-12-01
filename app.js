@@ -127,7 +127,11 @@ function pageHome() {
   const best = [...PRODUCTS].sort((a, b) => b.pop - a.pop).slice(0, 8);
   const sale = PRODUCTS.filter((p) => p.old);
   const news = PRODUCTS.filter((p) => p.isNew);
-  const shortcuts = [["Leggings", "leg-pulse"], ["Tops", "top-sprint"], ["Shorts", "sho-stride"], ["Casacos", "jac-dawn"], ["Conjuntos", "set-lua"], ["Camisas", "pjs-nuvem"], ["Robes", "robe-brisa"], ["Acessórios", "mask-sonho"]];
+  const shortcuts = [["Leggings", "leg-pulse"], ["Tops", "top-sprint"], ["Camisetas", "tee-breeze"], ["Shorts", "sho-stride"], ["Casacos", "jac-dawn"], ["Conjuntos", "set-lua"], ["Camisas", "pjs-nuvem"], ["Calças", "pjp-cais"], ["Robes", "robe-brisa"], ["Acessórios", "mask-sonho"]];
+  const topic = ([t, id], clone) => {
+    const n = PRODUCTS.filter((p) => p.type === t).length;
+    return `<a class="topic" href="#categoria-${slug(t)}" ${clone ? 'aria-hidden="true" tabindex="-1"' : ""} draggable="false"><span class="topic-img">${img(id)}</span><b>${t}</b><small>${n} ${n === 1 ? "produto" : "produtos"}</small></a>`;
+  };
   return `
   <section class="banners wrap">
     ${Object.entries(DEPTS).map(([k, d]) => `
@@ -141,9 +145,17 @@ function pageHome() {
         </div>
       </a>`).join("")}
   </section>
-  <section class="wrap">
-    <div class="shortcuts" aria-label="Categorias">
-      ${shortcuts.map(([t, id]) => `<a href="#categoria-${slug(t)}"><span>${img(id)}</span>${t}</a>`).join("")}
+  <section class="wrap topics" aria-roledescription="carrossel" aria-label="Categorias">
+    <div class="block-head topics-head">
+      <h2>Compre por categoria</h2>
+      <div class="topics-ctrl">
+        <button class="car-btn" data-mq="-1" aria-label="Categorias anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="car-btn" data-mq-pause aria-label="Pausar animação" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M9 5v14M15 5v14"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="car-btn" data-mq="1" aria-label="Próximas categorias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="marquee" id="marquee">
+      <div class="marquee-track" id="marqueeTrack">${shortcuts.map((s) => topic(s)).join("")}${shortcuts.map((s) => topic(s, true)).join("")}</div>
     </div>
   </section>
   <section class="wrap block">
@@ -435,6 +447,59 @@ function pageHelp() {
 const sizeTable = () => `<div class="scroll"><table class="size-table"><thead><tr><th>Tamanho</th><th>Busto (cm)</th><th>Cintura (cm)</th><th>Quadril (cm)</th></tr></thead><tbody>${SIZE_TABLE.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const pageNotFound = () => `<div class="wrap"><div class="empty-state big"><h1>Página não encontrada</h1><p>O link pode ter mudado.</p><a class="btn primary" href="#inicio">Ir para a loja</a></div></div>`;
 
+
+// ---------- Carrossel de categorias (loop contínuo) ----------
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let MQ = null;
+function initMarquee() {
+  const wrap = $("#marquee"), track = $("#marqueeTrack");
+  if (!wrap) { MQ = null; return; }
+  const m = MQ = { x: 0, speed: 38, hover: false, focus: false, drag: false, user: reduceMotion, inView: true, tween: null, moved: 0, last: performance.now() };
+  const half = () => track.scrollWidth / 2;
+  const step = () => { const a = track.children[0], b = track.children[1]; return a && b ? b.offsetLeft - a.offsetLeft : 160; };
+  const paused = () => m.hover || m.focus || m.drag || m.user || !m.inView || document.hidden;
+  const syncPauseBtn = () => { const b = $("[data-mq-pause]"); if (!b) return; b.setAttribute("aria-pressed", m.user); b.setAttribute("aria-label", m.user ? "Retomar animação" : "Pausar animação"); b.classList.toggle("is-paused", m.user); };
+  syncPauseBtn();
+  const frame = (now) => {
+    if (MQ !== m || !track.isConnected) return;
+    const dt = Math.min(64, now - m.last) / 1000; m.last = now;
+    if (m.tween) {
+      const k = Math.min(1, (now - m.tween.t0) / 450), e = 1 - (1 - k) ** 3;
+      m.x = m.tween.from + (m.tween.to - m.tween.from) * e;
+      if (k >= 1) m.tween = null;
+    } else if (!paused()) m.x += m.speed * dt;
+    const h = half();
+    if (h > 0) { m.x = ((m.x % h) + h) % h; }
+    track.style.transform = `translate3d(${-m.x}px,0,0)`;
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  m.nudge = (dir) => { const from = m.x; m.tween = { from, to: from + dir * step(), t0: performance.now() }; };
+  m.toggle = () => { m.user = !m.user; syncPauseBtn(); };
+  wrap.addEventListener("mouseenter", () => (m.hover = true));
+  wrap.addEventListener("mouseleave", () => (m.hover = false));
+  wrap.addEventListener("focusin", (e) => {
+    m.focus = true;
+    const r = e.target.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    if (r.left < w.left + 16 || r.right > w.right - 16) m.x += r.left - w.left - 32;
+  });
+  wrap.addEventListener("focusout", () => (m.focus = false));
+  new IntersectionObserver(([en]) => (m.inView = en.isIntersecting)).observe(wrap);
+  // Arrastar com mouse ou dedo
+  let sx = 0, sxx = 0;
+  wrap.addEventListener("pointerdown", (e) => { if (e.button) return; m.drag = true; m.moved = 0; sx = e.clientX; sxx = m.x; m.tween = null; });
+  wrap.addEventListener("pointermove", (e) => {
+    if (!m.drag) return;
+    const dx = e.clientX - sx; m.moved = Math.max(m.moved, Math.abs(dx));
+    if (m.moved > 6) { if (!wrap.hasPointerCapture(e.pointerId)) { wrap.setPointerCapture(e.pointerId); wrap.classList.add("dragging"); } m.x = sxx - dx; }
+  });
+  const end = () => { m.drag = false; wrap.classList.remove("dragging"); };
+  wrap.addEventListener("pointerup", end); wrap.addEventListener("pointercancel", end);
+  wrap.addEventListener("click", (e) => { if (m.moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+  // Teclado: ao focar um item escondido à direita, traz para a vista
+  wrap.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); m.nudge(1); } if (e.key === "ArrowLeft") { e.preventDefault(); m.nudge(-1); } });
+}
+
 // ---------- Roteador ----------
 function route() {
   const h = (location.hash || "#inicio").slice(1);
@@ -468,6 +533,7 @@ function route() {
   else if (h === "ajuda") html = pageHelp();
   else html = pageNotFound();
   app.innerHTML = html;
+  initMarquee();
   renderNav(nav);
   renderBadges();
 }
@@ -548,6 +614,8 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   const d = b.dataset;
   if (b.tagName === "A" && b.getAttribute("href") === location.hash) closeDrawer();
+  if (d.mq && MQ) { MQ.nudge(+d.mq); return; }
+  if ("mqPause" in d && MQ) { MQ.toggle(); return; }
   if (d.fav) {
     e.preventDefault();
     const i = S.favs.indexOf(d.fav);
