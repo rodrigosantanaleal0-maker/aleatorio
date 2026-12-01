@@ -3,96 +3,35 @@
 // ---------- Cores ----------
 const hex2rgb = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 const rgb2hex = (r) => "#" + r.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
-const shade = (h, amt) => rgb2hex(hex2rgb(h).map((v) => v + amt));
-const tint = (h, k = 0.82) => rgb2hex(hex2rgb(h).map((v) => v + (255 - v) * k));
 const mix = (a, b, t) => { const A = hex2rgb(a), B = hex2rgb(b); return rgb2hex(A.map((v, i) => v + (B[i] - v) * t)); };
 
-// ---------- Ilustrações de peças (SVG) ----------
-const SHAPES = {
-  legging: (c) => `
-    <path d="M62 20h76l6 40-14 168h-26l-4-130-4 130H70L56 60z" fill="${c}"/>
-    <path d="M62 20h76l2 16H60z" fill="${shade(c, -25)}"/>
-    <path d="M100 44v54" stroke="${shade(c, -30)}" stroke-width="2"/>`,
-  top: (c) => `
-    <path d="M60 40c10 0 18 14 40 14s30-14 40-14l10 40c-6 30-16 60-50 64-34-4-44-34-50-64z" fill="${c}"/>
-    <path d="M52 118c14 22 30 28 48 28s34-6 48-28v20c-12 14-28 22-48 22s-36-8-48-22z" fill="${shade(c, -25)}"/>
-    <path d="M70 40l30 40 30-40" fill="none" stroke="${shade(c, -30)}" stroke-width="3"/>`,
-  tee: (c) => `
-    <path d="M70 26l-44 22 14 34 20-8v140h80V74l20 8 14-34-44-22c-6 14-18 20-30 20s-24-6-30-20z" fill="${c}"/>
-    <path d="M70 26c6 14 18 20 30 20s24-6 30-20" fill="none" stroke="${shade(c, -30)}" stroke-width="4"/>`,
-  shorts: (c) => `
-    <path d="M48 60h104l14 110h-56l-10-50-10 50H34z" fill="${c}"/>
-    <path d="M48 60h104v16H48z" fill="${shade(c, -25)}"/>
-    <path d="M40 150h56M104 150h56" stroke="${shade(c, 30)}" stroke-width="3"/>`,
-  jacket: (c) => `
-    <path d="M72 24l-46 24 8 160h132l8-160-46-24c-4 12-14 18-28 18s-24-6-28-18z" fill="${c}"/>
-    <path d="M100 42v166" stroke="${shade(c, -35)}" stroke-width="3"/>
-    <path d="M72 24c-6 20 6 34 28 34s34-14 28-34" fill="${shade(c, -20)}"/>
-    <path d="M44 150h40M116 150h40" stroke="${shade(c, -25)}" stroke-width="3"/>`,
-  pjshirt: (c) => `
-    <path d="M74 24l-48 24 12 40 22-8v136h80V80l22 8 12-40-48-24-26 30z" fill="${c}"/>
-    <path d="M74 24l26 30 26-30-8-4-18 20-18-20z" fill="${shade(c, -25)}"/>
-    <path d="M100 56v160" stroke="${shade(c, -30)}" stroke-width="2"/>
-    ${[80, 110, 140, 170, 200].map((y) => `<circle cx="108" cy="${y}" r="3.5" fill="${shade(c, -40)}"/>`).join("")}`,
-  pjpants: (c) => `
-    <path d="M56 24h88l12 204h-48l-8-150-8 150H44z" fill="${c}"/>
-    <path d="M56 24h88v14H56z" fill="${shade(c, -25)}"/>
-    ${[60, 100, 140, 180].map((y) => `<path d="M60 ${y}h80" stroke="${shade(c, -18)}" stroke-width="2" stroke-dasharray="4 6"/>`).join("")}`,
-  set: (c) => `
-    <path d="M68 130h64l8 100h-32l-8-70-8 70H60z" fill="${shade(c, -18)}"/>
-    <path d="M76 18l-42 20 10 34 18-6v84h76V66l18 6 10-34-42-20-24 26z" fill="${c}"/>
-    <path d="M76 18l24 26 24-26-8-4-16 18-16-18z" fill="${shade(c, -28)}"/>
-    ${[66, 92, 118, 142].map((y) => `<circle cx="104" cy="${y}" r="3" fill="${shade(c, -40)}"/>`).join("")}`,
-  gown: (c) => `
-    <path d="M78 22h6l6 40h20l6-40h6l6 44c26 40 34 100 40 162H26c6-62 14-122 40-162z" fill="${c}"/>
-    <path d="M66 66c20 10 48 10 68 0" fill="none" stroke="${shade(c, -30)}" stroke-width="4"/>
-    <path d="M30 210c40 8 100 8 140 0" fill="none" stroke="${shade(c, 25)}" stroke-width="3"/>`,
-  robe: (c) => `
-    <path d="M74 20l-50 28 6 174h140l6-174-50-28-26 60z" fill="${c}"/>
-    <path d="M74 20l26 60 26-60" fill="none" stroke="${shade(c, -30)}" stroke-width="6"/>
-    <path d="M40 120h120" stroke="${shade(c, -30)}" stroke-width="8"/>
-    <path d="M98 120l-14 50M102 120l14 50" stroke="${shade(c, -30)}" stroke-width="6"/>`,
-  mask: (c) => `
-    <path d="M20 110c0-28 34-40 80-24 46-16 80-4 80 24 0 30-30 42-56 36-12-3-16-12-24-12s-12 9-24 12c-26 6-56-6-56-36z" fill="${c}"/>
-    <path d="M44 112c10 8 26 8 36 0M120 112c10 8 26 8 36 0" fill="none" stroke="${shade(c, -40)}" stroke-width="3" stroke-linecap="round"/>`,
-};
-let gid = 0;
-const art = (shape, color) => {
-  const id = "sh" + gid++;
-  const body = SHAPES[shape](color);
-  const sheen = body.replace(/fill="#[0-9a-f]{6}"/g, `fill="url(#${id})"`).replace(/stroke="[^"]+"/g, 'stroke="none"');
-  return `<svg viewBox="0 0 200 240" aria-hidden="true">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#1c0f33" stop-opacity=".14"/></linearGradient></defs>
-    ${body}${sheen}</svg>`;
-};
-
-// ---------- Catálogo (tons leves) ----------
+// ---------- Catálogo ----------
+// Fotos: Pexels (licença gratuita). A primeira cor de cada produto é a que aparece na foto.
 const PRODUCTS = [
-  { id: "leg-pulse", mode: "dia", type: "Leggings", name: "Legging Pulse", desc: "Cintura alta, compressão leve e bolso lateral", price: 229, shape: "legging", colors: ["#ff9a5c", "#8fd9d6", "#b9a2f5"], badge: "Mais vendida", stock: 3, pop: 10 },
-  { id: "top-sprint", mode: "dia", type: "Tops", name: "Top Sprint", desc: "Sustentação média, alças cruzadas", price: 149, shape: "top", colors: ["#8fd9d6", "#ffb48a", "#cdb8ff"], pop: 8 },
-  { id: "tee-breeze", mode: "dia", type: "Camisetas", name: "Camiseta Breeze", desc: "Dry-fit com furos de ventilação", price: 129, shape: "tee", colors: ["#b9a2f5", "#a8e0b8", "#ffc79e"], pop: 6 },
-  { id: "sho-stride", mode: "dia", type: "Shorts", name: "Short Stride 2 em 1", desc: "Bermuda com ciclista interna", price: 169, old: 199, shape: "shorts", colors: ["#7fc8e8", "#ff9a5c"], badge: "-15%", pop: 7 },
-  { id: "jac-dawn", mode: "dia", type: "Casacos", name: "Jaqueta Dawn", desc: "Corta-vento leve, dobra no próprio bolso", price: 349, shape: "jacket", colors: ["#ffc79e", "#a8d8ea"], badge: "Novo", pop: 5 },
-  { id: "leg-flare", mode: "dia", type: "Leggings", name: "Flare Studio", desc: "Para pilates e yoga, toque de pele", price: 239, shape: "legging", colors: ["#cdb8ff", "#f5b8c8"], pop: 4 },
-  { id: "top-core", mode: "dia", type: "Tops", name: "Top Core", desc: "Alta sustentação para impacto", price: 169, shape: "top", colors: ["#b9a2f5", "#8fd9d6"], stock: 2, pop: 3 },
-  { id: "tee-crop", mode: "dia", type: "Camisetas", name: "Cropped Tempo", desc: "Algodão orgânico, corte boxy", price: 119, shape: "tee", colors: ["#ffb48a", "#8fd9d6"], pop: 2 },
-  { id: "set-lua", mode: "noite", type: "Conjuntos", name: "Conjunto Lua", desc: "Camisa e calça em modal acetinado", price: 329, shape: "set", colors: ["#b9a2f5", "#a8d8ea", "#f5b8c8"], badge: "Mais vendido", pop: 10 },
-  { id: "pjs-nuvem", mode: "noite", type: "Camisas", name: "Camisa Nuvem", desc: "Algodão penteado, botões de madrepérola", price: 179, shape: "pjshirt", colors: ["#a8d8ea", "#e6dcf7"], pop: 6 },
-  { id: "pjp-sereno", mode: "noite", type: "Calças", name: "Calça Sereno", desc: "Cós de amarração, bolsos fundos", price: 159, shape: "pjpants", colors: ["#9fb6f0", "#f5b8c8", "#c4b0f2"], pop: 7 },
-  { id: "gown-orvalho", mode: "noite", type: "Camisolas", name: "Camisola Orvalho", desc: "Modal fluido, alças reguláveis", price: 199, old: 239, shape: "gown", colors: ["#f5b8c8", "#c4b0f2"], badge: "-17%", stock: 4, pop: 8 },
-  { id: "robe-brisa", mode: "noite", type: "Robes", name: "Robe Brisa", desc: "Waffle leve, do banho ao café", price: 289, shape: "robe", colors: ["#e6dcf7", "#a8d8ea"], badge: "Novo", pop: 5 },
-  { id: "mask-sonho", mode: "noite", type: "Acessórios", name: "Máscara Sonho", desc: "Seda amoreira, bloqueia toda a luz", price: 89, shape: "mask", colors: ["#c4b0f2", "#f5b8c8", "#9fb6f0"], pop: 9 },
-  { id: "set-aurora", mode: "noite", type: "Conjuntos", name: "Conjunto Aurora", desc: "Flanela leve para noites frias", price: 299, shape: "set", colors: ["#f5b8c8", "#9fb6f0"], pop: 4 },
-  { id: "pjp-cais", mode: "noite", type: "Calças", name: "Calça Cais", desc: "Listrada, malha canelada", price: 149, shape: "pjpants", colors: ["#a8d8ea", "#e6dcf7"], pop: 3 },
+  { id: "leg-pulse", mode: "dia", type: "Leggings", name: "Legging Pulse", desc: "Cintura alta, compressão leve e bolso lateral", price: 229, colors: [["#3b3f8f", "Índigo"], ["#2b2b2e", "Grafite"], ["#c9b3ff", "Lavanda"]], badge: "Mais vendida", stock: 3, pop: 10 },
+  { id: "top-sprint", mode: "dia", type: "Tops", name: "Top Sprint", desc: "Sustentação média, alças finas", price: 149, colors: [["#e7a1c0", "Rosa"], ["#2b2b2e", "Grafite"]], pop: 8 },
+  { id: "tee-breeze", mode: "dia", type: "Camisetas", name: "Camiseta Breeze", desc: "Dry-fit leve, gola careca", price: 129, colors: [["#f4f2ee", "Branco"], ["#8fd9d6", "Menta"]], pop: 6 },
+  { id: "sho-stride", mode: "dia", type: "Shorts", name: "Short Stride", desc: "Cintura com elástico rosa, sem costura lateral", price: 169, old: 199, colors: [["#2b2b2e", "Preto"], ["#e2679b", "Rosa"]], badge: "-15%", pop: 7 },
+  { id: "jac-dawn", mode: "dia", type: "Casacos", name: "Jaqueta Dawn", desc: "Corta-vento com capuz, dobra no próprio bolso", price: 349, colors: [["#2a3550", "Marinho"], ["#d9b38c", "Areia"]], badge: "Novo", pop: 5 },
+  { id: "leg-flare", mode: "dia", type: "Leggings", name: "Conjunto Studio", desc: "Top e legging canelados para yoga e pilates", price: 269, colors: [["#d8cfc4", "Areia"], ["#c9b3ff", "Lavanda"]], pop: 4 },
+  { id: "top-core", mode: "dia", type: "Tops", name: "Top Core", desc: "Alta sustentação para impacto", price: 169, colors: [["#e9e7e4", "Gelo"], ["#2b2b2e", "Preto"]], stock: 2, pop: 3 },
+  { id: "tee-crop", mode: "dia", type: "Camisetas", name: "Cropped Tempo", desc: "Top cropped e jogger no mesmo tom", price: 219, colors: [["#e7b6d6", "Rosa-chiclete"], ["#cdb8ff", "Lavanda"]], pop: 2 },
+  { id: "set-lua", mode: "noite", type: "Conjuntos", name: "Conjunto Lua", desc: "Blusa e calça em malha modal", price: 329, colors: [["#e8d3dc", "Rosé"], ["#a8d8ea", "Céu"]], badge: "Mais vendido", pop: 10 },
+  { id: "pjs-nuvem", mode: "noite", type: "Camisas", name: "Camisa Nuvem", desc: "Cetim com vivo contrastante", price: 179, colors: [["#9db9e6", "Azul-céu"], ["#f2ede6", "Marfim"]], pop: 6 },
+  { id: "pjp-sereno", mode: "noite", type: "Conjuntos", name: "Conjunto Sereno", desc: "Camisa e calça com vivo branco", price: 299, colors: [["#1f1f24", "Noite"], ["#c4b0f2", "Lilás"]], pop: 7 },
+  { id: "gown-orvalho", mode: "noite", type: "Camisas", name: "Camisa Orvalho", desc: "Algodão estampado, gola com vivo", price: 199, old: 239, colors: [["#f1ebe3", "Marfim floral"], ["#f5b8c8", "Rosa"]], badge: "-17%", stock: 4, pop: 8 },
+  { id: "robe-brisa", mode: "noite", type: "Robes", name: "Robe Brisa", desc: "Atoalhado macio, do banho ao café", price: 289, colors: [["#f6f5f2", "Branco"], ["#e6dcf7", "Lavanda"]], badge: "Novo", pop: 5 },
+  { id: "mask-sonho", mode: "noite", type: "Acessórios", name: "Máscara Sonho", desc: "Seda amoreira, bloqueia toda a luz", price: 89, colors: [["#8e9bb5", "Azul-aço"], ["#e9d49a", "Champanhe"]], pop: 9 },
+  { id: "set-aurora", mode: "noite", type: "Conjuntos", name: "Conjunto Aurora", desc: "Camisa de cetim com máscara combinando", price: 349, colors: [["#8ea18f", "Sálvia"], ["#f5b8c8", "Rosa"]], pop: 4 },
+  { id: "pjp-cais", mode: "noite", type: "Calças", name: "Calça Cais", desc: "Listrada, cós de amarração", price: 149, colors: [["#d6c9a8", "Listrado areia"], ["#a8d8ea", "Listrado céu"]], pop: 3 },
 ];
+const img = (id, alt = "") => `<img src="assets/produtos/${id}.jpg" alt="${alt}" loading="lazy" decoding="async" />`;
 
 const STAGES = [
-  { at: 6, id: "leg-pulse", title: "Acorda o corpo.", text: "Corrida antes do trânsito, com a Legging Pulse." },
-  { at: 12, id: "top-sprint", title: "Treino no intervalo.", text: "Top Sprint: sustenta no burpee, some por baixo da camisa." },
-  { at: 18, id: "jac-dawn", title: "Volta leve pra casa.", text: "Jaqueta Dawn, corta-vento que cabe no bolso." },
-  { at: 23, id: "set-lua", title: "Desliga.", text: "Conjunto Lua em modal gelado. Dormir também é treino." },
+  { id: "leg-pulse", title: "Acorda o corpo.", text: "Corrida antes do trânsito, com a Legging Pulse." },
+  { id: "top-sprint", title: "Treino no intervalo.", text: "Top Sprint: sustenta no burpee, some por baixo da camisa." },
+  { id: "jac-dawn", title: "Volta leve pra casa.", text: "Jaqueta Dawn, corta-vento que cabe no bolso." },
+  { id: "set-lua", title: "Desliga.", text: "Conjunto Lua em modal. Dormir também é treino." },
 ];
 
 // ---------- Estado ----------
@@ -103,7 +42,7 @@ const store = {
 let mode = "dia";
 let filter = "Todos";
 let sort = "pop";
-let cart = store.get("ritmo-cart-v2", []);
+let cart = store.get("ritmo-cart-v3", []);
 const chosenColor = {};
 const FREE_SHIP = 299;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -111,7 +50,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s) => document.querySelector(s);
 const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const byId = (id) => PRODUCTS.find((p) => p.id === id);
-const colorOf = (p) => chosenColor[p.id] || p.colors[0];
+const colorOf = (p) => chosenColor[p.id] ?? 0;
 const sizesOf = (p) => (p.type === "Acessórios" ? ["Único"] : ["PP", "P", "M", "G", "GG"]);
 const delivery = () => {
   const d = new Date(); let n = 0;
@@ -120,12 +59,12 @@ const delivery = () => {
 };
 
 // ---------- Abertura ----------
-$("#heroA").innerHTML = art("legging", "#ff9a5c");
-$("#heroB").innerHTML = art("set", "#b9a2f5");
+$("#heroA").innerHTML = `<img src="assets/produtos/hero-treino.jpg" alt="" />`;
+$("#heroB").innerHTML = `<img src="assets/produtos/hero-sono.jpg" alt="" />`;
 
 // ---------- Cena: o dia em 24 horas ----------
 const sceneArt = $("#sceneArt");
-sceneArt.innerHTML = STAGES.map((s) => `<div class="stage-item">${art(byId(s.id).shape, byId(s.id).colors[0])}</div>`).join("");
+sceneArt.innerHTML = STAGES.map((s) => `<div class="stage-item">${img(s.id)}</div>`).join("");
 $("#captions").innerHTML = STAGES.map((s) => {
   const p = byId(s.id);
   return `<div class="cap"><h3>${s.title}</h3><p>${s.text} <span class="price">${brl(p.price)}</span></p></div>`;
@@ -136,8 +75,7 @@ const capEls = [...$("#captions").children];
 let lastStage = -1;
 
 function updateScene() {
-  const sec = $("#dia");
-  const r = sec.getBoundingClientRect();
+  const r = $("#dia").getBoundingClientRect();
   const t = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
   const hours = 6 + t * 17;
   const h = Math.floor(hours), m = Math.floor((hours - h) * 60 / 5) * 5;
@@ -156,8 +94,7 @@ function updateScene() {
 
 // ---------- Texto que acende ----------
 const stEl = $("#statementText");
-const HL = ["ritmo."];
-stEl.innerHTML = stEl.textContent.split(" ").map((w) => `<span class="w${HL.includes(w) ? " hl" : ""}">${w}</span>`).join(" ");
+stEl.innerHTML = stEl.textContent.split(" ").map((w) => `<span class="w${w === "ritmo." ? " hl" : ""}">${w}</span>`).join(" ");
 const words = [...stEl.querySelectorAll(".w")];
 function updateStatement() {
   const r = stEl.getBoundingClientRect();
@@ -166,7 +103,6 @@ function updateStatement() {
   words.forEach((w, k) => w.classList.toggle("lit", k < lit));
 }
 
-// ---------- Paralaxe da abertura ----------
 function updateHero() {
   const y = Math.min(scrollY, 800);
   $("#heroA").style.setProperty("--ya", `${-y * 0.12}px`);
@@ -218,10 +154,10 @@ function renderGrid() {
   const list = PRODUCTS.filter((p) => p.mode === mode && (filter === "Todos" || p.type === filter))
     .sort((a, b) => (sort === "asc" ? a.price - b.price : sort === "desc" ? b.price - a.price : b.pop - a.pop));
   $("#grid").innerHTML = list.map((p, i) => {
-    const color = colorOf(p);
+    const ci = colorOf(p);
     return `<article class="card" style="animation-delay:${i * 60}ms">
       <div class="card-frame">
-        <button class="card-media" style="--tint:${tint(color, 0.8)}" data-open="${p.id}" aria-label="Ver detalhes de ${p.name}">${art(p.shape, color)}</button>
+        <button class="card-media" data-open="${p.id}" aria-label="Ver detalhes de ${p.name}">${img(p.id, `${p.name}, cor ${p.colors[0][1]}`)}</button>
         ${p.badge ? `<span class="badge${p.old ? " sale" : ""}">${p.badge}</span>` : ""}
         <button class="quick-add" data-open="${p.id}" aria-label="Escolher tamanho de ${p.name}">+</button>
       </div>
@@ -229,7 +165,10 @@ function renderGrid() {
         <h3>${p.name}</h3><p>${p.desc}</p>
         <div class="price">${p.old ? `<s>${brl(p.old)}</s>` : ""}${brl(p.price)}</div>
       </div>
-      <div class="swatches">${p.colors.map((c, k) => `<button class="sw" style="background:${c}" aria-label="Cor ${k + 1} de ${p.colors.length}" aria-pressed="${c === color}" data-sw="${p.id}" data-color="${c}"></button>`).join("")}</div>
+      <div class="swatch-row">
+        <div class="swatches">${p.colors.map(([c, n], k) => `<button class="sw" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${k === ci}" data-sw="${p.id}" data-ci="${k}"></button>`).join("")}</div>
+        <span class="sw-name">${p.colors[ci][1]}</span>
+      </div>
       ${p.stock ? `<p class="low">Últimas ${p.stock} unidades</p>` : ""}
     </article>`;
   }).join("");
@@ -250,8 +189,8 @@ function renderCart() {
   let html = cart.length ? cart.map((l, i) => {
     const p = byId(l.id);
     return `<li class="line">
-      <div class="line-media" style="background:${tint(l.color, 0.8)}">${art(p.shape, l.color)}</div>
-      <div><h4>${p.name}</h4><small>Tamanho ${l.size}</small>
+      <div class="line-media">${img(p.id)}</div>
+      <div><h4>${p.name}</h4><small>${p.colors[l.ci][1]} · Tamanho ${l.size}</small>
         <div class="line-actions">
           <div class="qty"><button data-qty="${i}" data-d="-1" aria-label="Diminuir quantidade">−</button><span>${l.qty}</span><button data-qty="${i}" data-d="1" aria-label="Aumentar quantidade">+</button></div>
           <button class="remove" data-remove="${i}">Remover</button>
@@ -260,17 +199,16 @@ function renderCart() {
       <strong>${brl(p.price * l.qty)}</strong>
     </li>`;
   }).join("") : `<li class="empty"><b>Sua sacola está vazia.</b><br/>Comece pelo treino ou pelo descanso.<br/><button class="btn ghost" data-go-shop>Ver a loja</button></li>`;
-  // Sugestão para completar a compra
   if (cart.length && left > 0) {
     const inCart = new Set(cart.map((l) => l.id));
     const sug = PRODUCTS.filter((p) => !inCart.has(p.id)).sort((a, b) => Math.abs(a.price - left) - Math.abs(b.price - left))[0];
     if (sug) html += `<li class="suggest"><span>Complete o frete grátis</span>
-      <div class="line"><div class="line-media" style="background:${tint(sug.colors[0], 0.8)}">${art(sug.shape, sug.colors[0])}</div>
+      <div class="line"><div class="line-media">${img(sug.id)}</div>
       <div><h4>${sug.name}</h4><small>${brl(sug.price)}</small></div>
       <button class="btn ghost small" data-open="${sug.id}">Ver</button></div></li>`;
   }
   $("#lines").innerHTML = html;
-  store.set("ritmo-cart-v2", cart);
+  store.set("ritmo-cart-v3", cart);
 }
 
 function setMode(next) {
@@ -281,14 +219,14 @@ function setMode(next) {
   renderFilters(); renderGrid();
 }
 
-function addToCart(id, size, color) {
+function addToCart(id, size, ci) {
   const p = byId(id);
-  const line = cart.find((l) => l.id === id && l.size === size && l.color === color);
-  line ? line.qty++ : cart.push({ id, size, color, qty: 1 });
+  const line = cart.find((l) => l.id === id && l.size === size && l.ci === ci);
+  line ? line.qty++ : cart.push({ id, size, ci, qty: 1 });
   renderCart();
   const b = $("#cartCount");
   b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
-  toast(`${p.name}, tamanho ${size}, na sacola.`, "Ver sacola", () => openCart(true));
+  toast(`${p.name}, ${p.colors[ci][1]}, tamanho ${size}, na sacola.`, "Ver sacola", () => openCart(true));
 }
 
 let toastT;
@@ -306,21 +244,21 @@ function toast(msg, action, fn) {
 let lastFocus;
 function openQuick(id) {
   const p = byId(id);
-  let color = colorOf(p);
+  let ci = colorOf(p);
   const sizes = sizesOf(p);
   let size = sizes.length === 1 ? sizes[0] : null;
   let warn = false;
   const body = $("#quickBody");
   const draw = () => {
     body.innerHTML = `
-      <div class="quick-media" style="--tint:${tint(color, 0.8)}">${art(p.shape, color)}</div>
+      <div class="quick-media">${img(p.id, `${p.name}, cor ${p.colors[0][1]}`)}<span class="photo-note">Foto na cor ${p.colors[0][1]}</span></div>
       <div class="quick-info">
         <p class="type">${p.mode === "dia" ? "Movimento" : "Descanso"} · ${p.type}</p>
         <h3 id="quickTitle">${p.name}</h3>
         <div class="price">${p.old ? `<s>${brl(p.old)}</s>` : ""}${brl(p.price)} <span class="installment">ou 6x de ${brl(p.price / 6)} sem juros</span></div>
         <p>${p.desc}. ${p.mode === "dia" ? "Elasticidade em 4 vias e proteção UPF 50+." : "Costuras planas, sem etiquetas, pode ir à máquina."}</p>
-        <span class="label">Cor</span>
-        <div class="swatches">${p.colors.map((c, k) => `<button class="sw lg" style="background:${c}" aria-pressed="${c === color}" data-qc="${c}" aria-label="Cor ${k + 1}"></button>`).join("")}</div>
+        <span class="label">Cor: <span class="label-val">${p.colors[ci][1]}</span></span>
+        <div class="swatches">${p.colors.map(([c, n], k) => `<button class="sw lg" style="background:${c}" aria-pressed="${k === ci}" data-qc="${k}" aria-label="${n}" title="${n}"></button>`).join("")}</div>
         ${sizes.length > 1 ? `<div class="label-row"><span class="label">Tamanho</span><span class="hint">${p.mode === "dia" ? "Veste justo. Entre dois tamanhos, escolha o maior." : "Modelagem soltinha. Escolha o seu tamanho de sempre."}</span></div>
         <div class="sizes" role="radiogroup" aria-label="Tamanho">${sizes.map((s) => `<button class="size" role="radio" aria-checked="${s === size}" aria-pressed="${s === size}" data-qs="${s}">${s}</button>`).join("")}</div>
         ${warn ? `<p class="warn" role="alert">Escolha um tamanho para continuar.</p>` : ""}` : ""}
@@ -328,18 +266,18 @@ function openQuick(id) {
         <ul class="perks">
           <li>Chega até ${delivery()}</li>
           <li>Troca grátis em 30 dias</li>
-          ${p.stock ? `<li class="low">Últimas ${p.stock} unidades nesta cor</li>` : ""}
+          ${p.stock ? `<li class="low">Últimas ${p.stock} unidades</li>` : ""}
         </ul>
       </div>`;
   };
   body.onclick = (e) => {
     const t = e.target.closest("button");
     if (!t) return;
-    if (t.dataset.qc) { color = t.dataset.qc; chosenColor[id] = color; draw(); renderGrid(); body.querySelector(`[data-qc="${color}"]`).focus(); }
+    if (t.dataset.qc) { ci = +t.dataset.qc; chosenColor[id] = ci; draw(); renderGrid(); body.querySelector(`[data-qc="${ci}"]`).focus(); }
     if (t.dataset.qs) { size = t.dataset.qs; warn = false; draw(); body.querySelector(`[data-qs="${size}"]`).focus(); }
     if ("qadd" in t.dataset) {
       if (!size) { warn = true; draw(); body.querySelector(".size").focus(); return; }
-      addToCart(id, size, color); $("#quick").close();
+      addToCart(id, size, ci); $("#quick").close();
     }
   };
   draw();
@@ -370,7 +308,7 @@ $("#grid").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.open) openQuick(b.dataset.open);
-  if (b.dataset.sw) { chosenColor[b.dataset.sw] = b.dataset.color; renderGrid(); $(`[data-sw="${b.dataset.sw}"][data-color="${b.dataset.color}"]`).focus(); }
+  if (b.dataset.sw) { chosenColor[b.dataset.sw] = +b.dataset.ci; renderGrid(); $(`[data-sw="${b.dataset.sw}"][data-ci="${b.dataset.ci}"]`).focus(); }
 };
 $("#lines").onclick = (e) => {
   const b = e.target.closest("button");

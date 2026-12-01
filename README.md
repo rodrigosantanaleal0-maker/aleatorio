@@ -18,4 +18,6 @@ Visual baseado no design system **Rodrigo Santana**: fundo claro, Plus Jakarta S
 - Aviso com atalho "Ver sacola", foco visível, Esc fecha painéis e o foco volta ao ponto de origem.
 - Responsivo (390px, 720px e desktop) e respeita `prefers-reduced-motion`.
 
+Fotos reais do Pexels em `assets/produtos/` (origem de cada uma em `assets/produtos/CREDITOS.md`). A primeira cor de cada produto é a da foto; ao escolher outra, a foto continua a mesma e a janela do produto avisa "Foto na cor X".
+
 Produtos, preços e checkout são simulados. Capturas de tela em `shots/`.
