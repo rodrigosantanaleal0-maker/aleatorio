@@ -1,12 +1,21 @@
-# ritmo. — do treino ao sono
+# ritmo. Do treino ao sono
 
-Loja conceito de **roupas de academia** e **pijamas** em HTML/CSS/JS puro (sem build).
+Loja conceito de **roupas de academia** e **pijamas**, em HTML, CSS e JS puros (sem build). Abra `index.html` no navegador.
 
-A ideia: um interruptor **Dia / Noite** transforma a loja inteira. De dia ela é a coleção *Movimento* (leggings, tops, shorts), e à noite vira a coleção *Descanso* (conjuntos, camisolas, robes). A loja abre no modo certo de acordo com o horário de quem visita.
+Visual baseado no design system **Rodrigo Santana**: fundo claro, Plus Jakarta Sans 800 com Instrument Serif itálico, roxo `#7b2cff` para ação, tangerina `#ff6b00` para destaque e azul-piscina `#14c4c4` em brilhos. Ritmo cinematográfico no estilo das páginas de produto da Apple.
 
-- Catálogo filtrável com troca de cor ao vivo (ilustrações em SVG)
-- Visualização rápida com escolha de cor e tamanho
-- Sacola lateral com barra de frete grátis, salva no navegador
-- Responsivo e com suporte a `prefers-reduced-motion`
+## Seções
+- **Abertura**: tipografia gigante e peças com paralaxe suave.
+- **Um dia com ritmo**: cena presa na tela. Ao rolar, o relógio vai de 06:00 a 23:00, o fundo muda de cor e a peça troca da legging ao pijama.
+- **Manifesto**: o texto acende palavra por palavra conforme a rolagem.
+- **Tecidos**: bento com números que contam.
+- **Loja**: Movimento / Descanso, filtros, ordenação e troca de cor ao vivo.
 
-Abra `index.html` no navegador. Capturas de tela em `shots/`.
+## UX
+- O tamanho é escolhido antes de adicionar, com dica de caimento e aviso se faltar.
+- Prazo de entrega estimado, troca grátis e aviso de estoque baixo.
+- Sacola com barra de frete grátis, sugestão para completar o frete, remover com "Desfazer" e total no botão.
+- Aviso com atalho "Ver sacola", foco visível, Esc fecha painéis e o foco volta ao ponto de origem.
+- Responsivo (390px, 720px e desktop) e respeita `prefers-reduced-motion`.
+
+Produtos, preços e checkout são simulados. Capturas de tela em `shots/`.

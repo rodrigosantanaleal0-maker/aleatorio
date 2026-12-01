@@ -1,133 +1,155 @@
 <!doctype html>
-<html lang="pt-BR" data-mode="dia">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ritmo — do treino ao sono</title>
-  <meta name="description" content="Roupas de academia e pijamas pensados para o seu ritmo: movimento de dia, descanso à noite." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ritmo. Do treino ao sono</title>
+  <meta name="description" content="Roupas de academia e pijamas pensados para o seu dia inteiro." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-  <div class="announce" id="announce">Frete grátis acima de R$ 299 · Troca fácil em 30 dias</div>
-
   <header class="nav">
-    <a href="#" class="logo" aria-label="Ritmo, início">ritmo<span class="dot">.</span></a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="#loja">Loja</a>
-      <a href="#ritual">Ritual</a>
-      <a href="#tecido">Tecidos</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="mode-switch" id="modeSwitch" role="switch" aria-checked="false" aria-label="Alternar entre dia (academia) e noite (pijamas)">
-        <span class="mode-label day">Dia</span>
-        <span class="mode-track"><span class="mode-thumb"></span></span>
-        <span class="mode-label night">Noite</span>
-      </button>
+    <div class="nav-in">
+      <a href="#" class="logo" aria-label="ritmo, início">ritmo<span>.</span></a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#dia">O dia</a>
+        <a href="#tecidos">Tecidos</a>
+        <a href="#loja">Loja</a>
+      </nav>
       <button class="cart-btn" id="cartOpen" aria-label="Abrir sacola">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="cart-count" id="cartCount">0</span>
       </button>
     </div>
   </header>
 
   <main>
+    <!-- Abertura -->
     <section class="hero">
-      <div class="sky" aria-hidden="true">
-        <div class="orb"></div>
-        <div class="stars"></div>
+      <p class="hero-kicker reveal">Nova coleção · Inverno 2026</p>
+      <h1 class="hero-title reveal">Do treino<br />ao <em>sono.</em></h1>
+      <p class="hero-sub reveal">Roupas de academia e pijamas feitos com o mesmo cuidado. Para as 24 horas do seu dia.</p>
+      <div class="hero-cta reveal">
+        <a href="#loja" class="btn primary">Comprar agora</a>
+        <a href="#dia" class="btn ghost">Ver o dia inteiro</a>
       </div>
-      <div class="hero-copy">
-        <p class="eyebrow" id="heroEyebrow">Coleção Movimento · 06h–18h</p>
-        <h1 id="heroTitle">Feito para suar <em>bonito.</em></h1>
-        <p class="lede" id="heroLede">Peças de compressão leve, secagem rápida e cortes que acompanham cada agachamento. Do aquecimento ao último set.</p>
-        <div class="hero-cta">
-          <a href="#loja" class="btn primary" id="heroCta">Ver coleção</a>
-          <button class="btn ghost" id="heroFlip">Já é noite? 🌙</button>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="hero-pair">
+          <div class="hero-item a" id="heroA"></div>
+          <div class="hero-item b" id="heroB"></div>
         </div>
       </div>
-      <div class="hero-visual" id="heroVisual" aria-hidden="true"></div>
     </section>
 
-    <section class="strip" aria-label="Benefícios">
-      <div>Algodão orgânico &amp; poliamida reciclada</div>
-      <div>Produção local, lotes pequenos</div>
-      <div>Parcele em até 6x sem juros</div>
+    <!-- Cena presa: o dia em 24 horas -->
+    <section class="scene" id="dia" aria-label="Um dia com ritmo">
+      <div class="scene-pin" id="scenePin">
+        <div class="scene-copy">
+          <p class="scene-label">Um dia com ritmo</p>
+          <div class="clock" id="clock">06:00</div>
+          <div class="captions" id="captions"></div>
+          <div class="dayline"><span id="dayDot"></span></div>
+        </div>
+        <div class="scene-art" id="sceneArt" aria-hidden="true"></div>
+      </div>
     </section>
 
-    <section id="loja" class="shop">
+    <!-- Texto que acende -->
+    <section class="statement" id="statement">
+      <p id="statementText">Roupas que acompanham o seu dia inteiro. Tecidos que respiram no treino e acalmam à noite. Sem etiquetas, sem costuras que marcam, sem excesso. Só o seu ritmo.</p>
+    </section>
+
+    <!-- Bento de tecidos -->
+    <section class="bento-wrap" id="tecidos">
+      <h2 class="section-title reveal">Feito para mexer.<br />Feito para <em>parar.</em></h2>
+      <div class="bento">
+        <article class="tile big reveal">
+          <span class="num" data-count="12">0</span><span class="unit">min</span>
+          <h3>Secagem rápida</h3>
+          <p>A poliamida reciclada tira o suor da pele e seca antes do banho terminar.</p>
+        </article>
+        <article class="tile reveal">
+          <span class="num" data-count="4">0</span><span class="unit">vias</span>
+          <h3>Elasticidade total</h3>
+          <p>Estica em todas as direções, sem ficar transparente.</p>
+        </article>
+        <article class="tile reveal">
+          <span class="num" data-count="50" data-suffix="+">0</span><span class="unit">UPF</span>
+          <h3>Sol sob controle</h3>
+          <p>Proteção para correr ao ar livre.</p>
+        </article>
+        <article class="tile dark reveal">
+          <span class="num" data-count="50" data-suffix="%">0</span><span class="unit">mais macio</span>
+          <h3>Modal à noite</h3>
+          <p>Toque gelado, que não esquenta e não amassa.</p>
+        </article>
+        <article class="tile reveal">
+          <span class="num" data-count="0">0</span><span class="unit">etiquetas</span>
+          <h3>Nada pinica</h3>
+          <p>Tamanho e cuidados estampados por dentro.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Loja -->
+    <section class="shop" id="loja">
       <div class="shop-head">
-        <div>
-          <p class="eyebrow" id="shopEyebrow">Agora em Movimento</p>
-          <h2 id="shopTitle">Para o treino</h2>
+        <h2 class="section-title">Escolha o seu <em>momento.</em></h2>
+        <div class="segment" role="tablist" aria-label="Coleção">
+          <button role="tab" aria-selected="true" data-mode="dia">Movimento</button>
+          <button role="tab" aria-selected="false" data-mode="noite">Descanso</button>
+          <span class="segment-pill" aria-hidden="true"></span>
         </div>
-        <div class="filters" id="filters" role="tablist" aria-label="Filtrar por tipo"></div>
       </div>
+      <div class="filters" id="filters" aria-label="Filtrar por tipo"></div>
       <div class="grid" id="grid"></div>
     </section>
 
-    <section id="ritual" class="ritual">
-      <h2>Um ritmo, duas metades.</h2>
-      <div class="ritual-grid">
-        <article class="ritual-card day-card">
-          <span class="time">07:00</span>
-          <h3>Movimento</h3>
-          <p>Leggings de cintura alta que não descem, tops com sustentação real e camisetas que respiram. Testadas em 200 horas de treino.</p>
-          <button class="link" data-go="dia">Comprar academia →</button>
-        </article>
-        <article class="ritual-card night-card">
-          <span class="time">23:00</span>
-          <h3>Descanso</h3>
-          <p>Conjuntos em modal e algodão penteado, costuras planas e elásticos que você esquece que existem. Dormir também é treino.</p>
-          <button class="link" data-go="noite">Comprar pijamas →</button>
-        </article>
-      </div>
-    </section>
-
-    <section id="tecido" class="fabric">
-      <div class="fabric-item"><strong>4 vias</strong><span>Elasticidade em todas as direções</span></div>
-      <div class="fabric-item"><strong>UPF 50+</strong><span>Proteção para treinos ao ar livre</span></div>
-      <div class="fabric-item"><strong>Modal</strong><span>Toque gelado, 50% mais macio que algodão</span></div>
-      <div class="fabric-item"><strong>0 etiquetas</strong><span>Informações estampadas, nada pinica</span></div>
-    </section>
-
-    <section class="newsletter">
-      <h2>Receba o ritmo no seu e-mail</h2>
-      <p>Lançamentos, treinos curtos e rotinas de sono. 10% off na primeira compra.</p>
-      <form id="newsForm" class="news-form">
+    <!-- Fechamento -->
+    <section class="closing">
+      <h2 class="closing-title reveal">Seu ritmo.<br /><em>Sua</em> roupa.</h2>
+      <p class="reveal">Frete grátis acima de R$ 299, troca em 30 dias e 6x sem juros.</p>
+      <form id="newsForm" class="news-form reveal">
         <label class="sr-only" for="newsEmail">E-mail</label>
         <input id="newsEmail" type="email" placeholder="seu@email.com" required />
-        <button class="btn primary" type="submit">Quero 10% off</button>
+        <button class="btn primary" type="submit">Ganhar 10% off</button>
       </form>
-      <p class="news-ok" id="newsOk" hidden>Pronto! Seu cupom <b>RITMO10</b> está a caminho.</p>
+      <p class="news-ok" id="newsOk" hidden>Pronto. Use o cupom <b>RITMO10</b> na primeira compra.</p>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="logo">ritmo<span class="dot">.</span></div>
-    <p>Do treino ao sono. Feito no Brasil.</p>
-    <p class="small">Projeto conceito · Pagamento e checkout simulados.</p>
+    <div class="footer-in">
+      <div>
+        <div class="logo">ritmo<span>.</span></div>
+        <p>Do treino ao sono. Feito no Brasil.</p>
+      </div>
+      <div class="footer-cols">
+        <div><b>Loja</b><a href="#loja">Movimento</a><a href="#loja">Descanso</a></div>
+        <div><b>Ajuda</b><span>Trocas e devoluções</span><span>Guia de tamanhos</span></div>
+        <div><b>Contato</b><span>oi@ritmo.com.br</span><span>(73) 5555-0123</span></div>
+      </div>
+    </div>
+    <p class="fine">Loja conceito. Produtos, preços e checkout são simulados.</p>
   </footer>
 
-  <!-- Quick view -->
   <dialog id="quick" class="quick">
     <button class="close" id="quickClose" aria-label="Fechar">×</button>
     <div class="quick-body" id="quickBody"></div>
   </dialog>
 
-  <!-- Cart -->
   <div class="scrim" id="scrim" hidden></div>
   <aside class="drawer" id="drawer" aria-label="Sacola" aria-hidden="true">
     <div class="drawer-head">
       <h3>Sua sacola</h3>
       <button class="close" id="cartClose" aria-label="Fechar sacola">×</button>
     </div>
-    <div class="ship">
-      <p id="shipMsg"></p>
-      <div class="bar"><span id="shipBar"></span></div>
-    </div>
+    <div class="ship"><p id="shipMsg"></p><div class="bar"><span id="shipBar"></span></div></div>
     <ul class="lines" id="lines"></ul>
     <div class="drawer-foot">
       <div class="total"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
@@ -136,7 +158,6 @@
   </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script src="app.js"></script>
 </body>
 </html>
