@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="dia">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ritmo — do treino ao sono</title>
+  <meta name="description" content="Roupas de academia e pijamas pensados para o seu ritmo: movimento de dia, descanso à noite." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announce" id="announce">Frete grátis acima de R$ 299 · Troca fácil em 30 dias</div>
+
+  <header class="nav">
+    <a href="#" class="logo" aria-label="Ritmo, início">ritmo<span class="dot">.</span></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#loja">Loja</a>
+      <a href="#ritual">Ritual</a>
+      <a href="#tecido">Tecidos</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="mode-switch" id="modeSwitch" role="switch" aria-checked="false" aria-label="Alternar entre dia (academia) e noite (pijamas)">
+        <span class="mode-label day">Dia</span>
+        <span class="mode-track"><span class="mode-thumb"></span></span>
+        <span class="mode-label night">Noite</span>
+      </button>
+      <button class="cart-btn" id="cartOpen" aria-label="Abrir sacola">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="sky" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="stars"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroEyebrow">Coleção Movimento · 06h–18h</p>
+        <h1 id="heroTitle">Feito para suar <em>bonito.</em></h1>
+        <p class="lede" id="heroLede">Peças de compressão leve, secagem rápida e cortes que acompanham cada agachamento. Do aquecimento ao último set.</p>
+        <div class="hero-cta">
+          <a href="#loja" class="btn primary" id="heroCta">Ver coleção</a>
+          <button class="btn ghost" id="heroFlip">Já é noite? 🌙</button>
+        </div>
+      </div>
+      <div class="hero-visual" id="heroVisual" aria-hidden="true"></div>
+    </section>
+
+    <section class="strip" aria-label="Benefícios">
+      <div>Algodão orgânico &amp; poliamida reciclada</div>
+      <div>Produção local, lotes pequenos</div>
+      <div>Parcele em até 6x sem juros</div>
+    </section>
+
+    <section id="loja" class="shop">
+      <div class="shop-head">
+        <div>
+          <p class="eyebrow" id="shopEyebrow">Agora em Movimento</p>
+          <h2 id="shopTitle">Para o treino</h2>
+        </div>
+        <div class="filters" id="filters" role="tablist" aria-label="Filtrar por tipo"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="ritual" class="ritual">
+      <h2>Um ritmo, duas metades.</h2>
+      <div class="ritual-grid">
+        <article class="ritual-card day-card">
+          <span class="time">07:00</span>
+          <h3>Movimento</h3>
+          <p>Leggings de cintura alta que não descem, tops com sustentação real e camisetas que respiram. Testadas em 200 horas de treino.</p>
+          <button class="link" data-go="dia">Comprar academia →</button>
+        </article>
+        <article class="ritual-card night-card">
+          <span class="time">23:00</span>
+          <h3>Descanso</h3>
+          <p>Conjuntos em modal e algodão penteado, costuras planas e elásticos que você esquece que existem. Dormir também é treino.</p>
+          <button class="link" data-go="noite">Comprar pijamas →</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="tecido" class="fabric">
+      <div class="fabric-item"><strong>4 vias</strong><span>Elasticidade em todas as direções</span></div>
+      <div class="fabric-item"><strong>UPF 50+</strong><span>Proteção para treinos ao ar livre</span></div>
+      <div class="fabric-item"><strong>Modal</strong><span>Toque gelado, 50% mais macio que algodão</span></div>
+      <div class="fabric-item"><strong>0 etiquetas</strong><span>Informações estampadas, nada pinica</span></div>
+    </section>
+
+    <section class="newsletter">
+      <h2>Receba o ritmo no seu e-mail</h2>
+      <p>Lançamentos, treinos curtos e rotinas de sono. 10% off na primeira compra.</p>
+      <form id="newsForm" class="news-form">
+        <label class="sr-only" for="newsEmail">E-mail</label>
+        <input id="newsEmail" type="email" placeholder="seu@email.com" required />
+        <button class="btn primary" type="submit">Quero 10% off</button>
+      </form>
+      <p class="news-ok" id="newsOk" hidden>Pronto! Seu cupom <b>RITMO10</b> está a caminho.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="logo">ritmo<span class="dot">.</span></div>
+    <p>Do treino ao sono. Feito no Brasil.</p>
+    <p class="small">Projeto conceito · Pagamento e checkout simulados.</p>
+  </footer>
+
+  <!-- Quick view -->
+  <dialog id="quick" class="quick">
+    <button class="close" id="quickClose" aria-label="Fechar">×</button>
+    <div class="quick-body" id="quickBody"></div>
+  </dialog>
+
+  <!-- Cart -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Sacola" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Sua sacola</h3>
+      <button class="close" id="cartClose" aria-label="Fechar sacola">×</button>
+    </div>
+    <div class="ship">
+      <p id="shipMsg"></p>
+      <div class="bar"><span id="shipBar"></span></div>
+    </div>
+    <ul class="lines" id="lines"></ul>
+    <div class="drawer-foot">
+      <div class="total"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+      <button class="btn primary full" id="checkout">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
