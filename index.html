@@ -3,159 +3,78 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>ritmo. Do treino ao sono</title>
-  <meta name="description" content="Roupas de academia e pijamas pensados para o seu dia inteiro." />
+  <title>ritmo. Academia e pijamas</title>
+  <meta name="description" content="Loja de roupas de academia e pijamas. Frete grátis acima de R$ 299 e 5% off no Pix." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-  <header class="nav">
-    <div class="nav-in">
-      <a href="#" class="logo" aria-label="ritmo, início">ritmo<span>.</span></a>
-      <nav class="nav-links" aria-label="Principal">
-        <a href="#dia">O dia</a>
-        <a href="#tecidos">Tecidos</a>
-        <a href="#loja">Loja</a>
-      </nav>
-      <button class="cart-btn" id="cartOpen" aria-label="Abrir sacola">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
+  <div class="topbar">
+    <div class="topbar-in">
+      <span>Frete grátis acima de R$ 299</span>
+      <span>5% off no Pix</span>
+      <span>Troca grátis em 30 dias</span>
     </div>
+  </div>
+
+  <header class="header">
+    <div class="header-in">
+      <a href="#inicio" class="logo" aria-label="ritmo, página inicial">ritmo<span>.</span></a>
+      <form class="search" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">Buscar produtos</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Buscar legging, pijama, top..." autocomplete="off" />
+      </form>
+      <div class="header-actions">
+        <a href="#favoritos" class="icon-btn" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+          <span class="count" id="favCount" hidden>0</span>
+        </a>
+        <button class="icon-btn" id="cartBtn" aria-label="Abrir sacola">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="count" id="cartCount" hidden>0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="catnav" aria-label="Departamentos">
+      <div class="catnav-in" id="catnav"></div>
+    </nav>
   </header>
 
-  <main>
-    <!-- Abertura -->
-    <section class="hero">
-      <p class="hero-kicker reveal">Nova coleção · Inverno 2026</p>
-      <h1 class="hero-title reveal">Do treino<br />ao <em>sono.</em></h1>
-      <p class="hero-sub reveal">Roupas de academia e pijamas feitos com o mesmo cuidado. Para as 24 horas do seu dia.</p>
-      <div class="hero-cta reveal">
-        <a href="#loja" class="btn primary">Comprar agora</a>
-        <a href="#dia" class="btn ghost">Ver o dia inteiro</a>
-      </div>
-      <div class="hero-stage" aria-hidden="true">
-        <div class="glow"></div>
-        <div class="hero-pair">
-          <div class="hero-item a" id="heroA"></div>
-          <div class="hero-item b" id="heroB"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cena presa: o dia em 24 horas -->
-    <section class="scene" id="dia" aria-label="Um dia com ritmo">
-      <div class="scene-pin" id="scenePin">
-        <div class="scene-copy">
-          <p class="scene-label">Um dia com ritmo</p>
-          <div class="clock" id="clock">06:00</div>
-          <div class="captions" id="captions"></div>
-          <div class="dayline"><span id="dayDot"></span></div>
-        </div>
-        <div class="scene-art" id="sceneArt" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- Texto que acende -->
-    <section class="statement" id="statement">
-      <p id="statementText">Roupas que acompanham o seu dia inteiro. Tecidos que respiram no treino e acalmam à noite. Sem etiquetas, sem costuras que marcam, sem excesso. Só o seu ritmo.</p>
-    </section>
-
-    <!-- Bento de tecidos -->
-    <section class="bento-wrap" id="tecidos">
-      <h2 class="section-title reveal">Feito para mexer.<br />Feito para <em>parar.</em></h2>
-      <div class="bento">
-        <article class="tile big reveal">
-          <span class="num" data-count="12">0</span><span class="unit">min</span>
-          <h3>Secagem rápida</h3>
-          <p>A poliamida reciclada tira o suor da pele e seca antes do banho terminar.</p>
-        </article>
-        <article class="tile reveal">
-          <span class="num" data-count="4">0</span><span class="unit">vias</span>
-          <h3>Elasticidade total</h3>
-          <p>Estica em todas as direções, sem ficar transparente.</p>
-        </article>
-        <article class="tile reveal">
-          <span class="num" data-count="50" data-suffix="+">0</span><span class="unit">UPF</span>
-          <h3>Sol sob controle</h3>
-          <p>Proteção para correr ao ar livre.</p>
-        </article>
-        <article class="tile dark reveal">
-          <span class="num" data-count="50" data-suffix="%">0</span><span class="unit">mais macio</span>
-          <h3>Modal à noite</h3>
-          <p>Toque gelado, que não esquenta e não amassa.</p>
-        </article>
-        <article class="tile reveal">
-          <span class="num" data-count="0">0</span><span class="unit">etiquetas</span>
-          <h3>Nada pinica</h3>
-          <p>Tamanho e cuidados estampados por dentro.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Loja -->
-    <section class="shop" id="loja">
-      <div class="shop-head">
-        <h2 class="section-title">Escolha o seu <em>momento.</em></h2>
-        <div class="segment" role="tablist" aria-label="Coleção">
-          <button role="tab" aria-selected="true" data-mode="dia">Movimento</button>
-          <button role="tab" aria-selected="false" data-mode="noite">Descanso</button>
-          <span class="segment-pill" aria-hidden="true"></span>
-        </div>
-      </div>
-      <div class="filters" id="filters" aria-label="Filtrar por tipo"></div>
-      <div class="grid" id="grid"></div>
-    </section>
-
-    <!-- Fechamento -->
-    <section class="closing">
-      <h2 class="closing-title reveal">Seu ritmo.<br /><em>Sua</em> roupa.</h2>
-      <p class="reveal">Frete grátis acima de R$ 299, troca em 30 dias e 6x sem juros.</p>
-      <form id="newsForm" class="news-form reveal">
-        <label class="sr-only" for="newsEmail">E-mail</label>
-        <input id="newsEmail" type="email" placeholder="seu@email.com" required />
-        <button class="btn primary" type="submit">Ganhar 10% off</button>
-      </form>
-      <p class="news-ok" id="newsOk" hidden>Pronto. Use o cupom <b>RITMO10</b> na primeira compra.</p>
-    </section>
-  </main>
+  <main id="app" tabindex="-1"></main>
 
   <footer class="footer">
     <div class="footer-in">
-      <div>
-        <div class="logo">ritmo<span>.</span></div>
-        <p>Do treino ao sono. Feito no Brasil.</p>
+      <div class="footer-brand">
+        <a href="#inicio" class="logo">ritmo<span>.</span></a>
+        <p>Roupas de academia e pijamas feitos no Brasil, em lotes pequenos.</p>
       </div>
       <div class="footer-cols">
-        <div><b>Loja</b><a href="#loja">Movimento</a><a href="#loja">Descanso</a></div>
-        <div><b>Ajuda</b><span>Trocas e devoluções</span><span>Guia de tamanhos</span></div>
-        <div><b>Contato</b><span>oi@ritmo.com.br</span><span>(73) 5555-0123</span></div>
+        <div><b>Comprar</b><a href="#categoria-academia">Academia</a><a href="#categoria-pijamas">Pijamas</a><a href="#promocoes">Promoções</a></div>
+        <div><b>Ajuda</b><a href="#ajuda">Trocas e devoluções</a><a href="#ajuda">Prazos de entrega</a><a href="#ajuda">Guia de tamanhos</a></div>
+        <div><b>Atendimento</b><span>oi@ritmo.com.br</span><span>(73) 5555-0123</span><span>Seg a sex, 9h às 18h</span></div>
+        <div><b>Pagamento</b><span>Pix com 5% off</span><span>Cartão em até 6x sem juros</span><span>Boleto</span></div>
       </div>
     </div>
-    <p class="fine">Loja conceito. Produtos, preços e checkout são simulados. Fotos: <a href="https://www.pexels.com" style="text-decoration:underline">Pexels</a>.</p>
+    <p class="fine">Loja de demonstração: produtos, frete, pagamento e pedidos são simulados e nada é cobrado. Fotos: Pexels.</p>
   </footer>
 
-  <dialog id="quick" class="quick">
-    <button class="close" id="quickClose" aria-label="Fechar">×</button>
-    <div class="quick-body" id="quickBody"></div>
-  </dialog>
-
+  <!-- Mini sacola -->
   <div class="scrim" id="scrim" hidden></div>
   <aside class="drawer" id="drawer" aria-label="Sacola" aria-hidden="true">
     <div class="drawer-head">
-      <h3>Sua sacola</h3>
-      <button class="close" id="cartClose" aria-label="Fechar sacola">×</button>
+      <h2>Sacola</h2>
+      <button class="close" id="drawerClose" aria-label="Fechar sacola">×</button>
     </div>
-    <div class="ship"><p id="shipMsg"></p><div class="bar"><span id="shipBar"></span></div></div>
-    <ul class="lines" id="lines"></ul>
-    <div class="drawer-foot">
-      <div class="total"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
-      <button class="btn primary full" id="checkout">Finalizar compra</button>
-    </div>
+    <div class="drawer-body" id="drawerBody"></div>
   </aside>
+
+  <dialog class="modal" id="modal">
+    <button class="close" id="modalClose" aria-label="Fechar">×</button>
+    <div id="modalBody"></div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>

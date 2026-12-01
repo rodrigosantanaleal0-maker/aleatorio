@@ -1,23 +1,17 @@
-# ritmo. Do treino ao sono
+# ritmo. Loja de academia e pijamas
 
-Loja conceito de **roupas de academia** e **pijamas**, em HTML, CSS e JS puros (sem build). Abra `index.html` no navegador.
+E-commerce de demonstração em HTML, CSS e JS puros (sem build). Abra `index.html` no navegador.
 
-Visual baseado no design system **Rodrigo Santana**: fundo claro, Plus Jakarta Sans 800 com Instrument Serif itálico, roxo `#7b2cff` para ação, tangerina `#ff6b00` para destaque e azul-piscina `#14c4c4` em brilhos. Ritmo cinematográfico no estilo das páginas de produto da Apple.
+Visual do design system **Rodrigo Santana**: fundo claro, Plus Jakarta Sans 800 com Instrument Serif itálico, roxo `#7b2cff` para ação e tangerina `#ff6b00` para destaque.
 
-## Seções
-- **Abertura**: tipografia gigante e peças com paralaxe suave.
-- **Um dia com ritmo**: cena presa na tela. Ao rolar, o relógio vai de 06:00 a 23:00, o fundo muda de cor e a peça troca da legging ao pijama.
-- **Manifesto**: o texto acende palavra por palavra conforme a rolagem.
-- **Tecidos**: bento com números que contam.
-- **Loja**: Movimento / Descanso, filtros, ordenação e troca de cor ao vivo.
+## Páginas (rotas por `#`)
+- `#inicio` vitrine: banners dos departamentos, atalhos de categoria, mais vendidos, novidades e promoções
+- `#categoria-academia`, `#categoria-pijamas`, `#categoria-leggings`... listagem com filtros (categoria, tamanho disponível, preço, promoção), ordenação e contagem
+- `#produto-<id>` cor, tamanho (com esgotados), tabela de medidas, quantidade, frete por CEP, zoom na foto e relacionados
+- `#sacola` quantidades, remover com "Desfazer", mover para favoritos, cupom (`RITMO10`), frete e resumo com preço no Pix
+- `#checkout` contato, entrega e pagamento (Pix, cartão ou boleto) com validação por campo
+- `#pedido-<n>` confirmação · `#favoritos` · `#busca` · `#ajuda`
 
-## UX
-- O tamanho é escolhido antes de adicionar, com dica de caimento e aviso se faltar.
-- Prazo de entrega estimado, troca grátis e aviso de estoque baixo.
-- Sacola com barra de frete grátis, sugestão para completar o frete, remover com "Desfazer" e total no botão.
-- Aviso com atalho "Ver sacola", foco visível, Esc fecha painéis e o foco volta ao ponto de origem.
-- Responsivo (390px, 720px e desktop) e respeita `prefers-reduced-motion`.
+Sacola, favoritos e pedidos ficam salvos no navegador. Frete, pagamento e pedidos são simulados e nada é cobrado.
 
-Fotos reais do Pexels em `assets/produtos/` (origem de cada uma em `assets/produtos/CREDITOS.md`). A primeira cor de cada produto é a da foto; ao escolher outra, a foto continua a mesma e a janela do produto avisa "Foto na cor X".
-
-Produtos, preços e checkout são simulados. Capturas de tela em `shots/`.
+Fotos reais do Pexels em `assets/produtos/` (origem em `assets/produtos/CREDITOS.md`). A primeira cor de cada produto é a da foto.
